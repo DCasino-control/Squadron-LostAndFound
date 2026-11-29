@@ -282,6 +282,8 @@ namespace LostAndFound
             // 
             // pnlMain
             // 
+            this.pnlMain.AutoScrollMargin = new System.Drawing.Size(0, 20);
+            this.pnlMain.AutoScrollMinSize = new System.Drawing.Size(0, 1200);
             this.pnlMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(250)))), ((int)(((byte)(250)))));
             this.pnlMain.Controls.Add(this.pnlItems);
             this.pnlMain.Controls.Add(this.pnlDashboardHeader);
@@ -289,6 +291,7 @@ namespace LostAndFound
             this.pnlMain.Controls.Add(this.pnlMatched);
             this.pnlMain.Controls.Add(this.pnlOpen);
             this.pnlMain.Controls.Add(this.pnlTotalItems);
+            this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMain.Location = new System.Drawing.Point(210, 0);
             this.pnlMain.Name = "pnlMain";
             this.pnlMain.Size = new System.Drawing.Size(924, 661);
@@ -297,12 +300,13 @@ namespace LostAndFound
             // 
             // pnlItems
             // 
+            this.pnlItems.AutoScroll = true;
             this.pnlItems.BackColor = System.Drawing.Color.White;
             this.pnlItems.Controls.Add(this.cmbItemFilter);
             this.pnlItems.Controls.Add(this.cmbStatusFilter);
             this.pnlItems.Location = new System.Drawing.Point(15, 215);
             this.pnlItems.Name = "pnlItems";
-            this.pnlItems.Size = new System.Drawing.Size(894, 380);
+            this.pnlItems.Size = new System.Drawing.Size(1000, 1000);
             this.pnlItems.TabIndex = 8;
             // 
             // cmbItemFilter
@@ -329,6 +333,7 @@ namespace LostAndFound
             this.pnlDashboardHeader.Controls.Add(this.pnlHeaderLine);
             this.pnlDashboardHeader.Controls.Add(this.lblDashboardSubtitle);
             this.pnlDashboardHeader.Controls.Add(this.lblDashboardTitle);
+            this.pnlDashboardHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlDashboardHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlDashboardHeader.Name = "pnlDashboardHeader";
             this.pnlDashboardHeader.Size = new System.Drawing.Size(924, 100);
