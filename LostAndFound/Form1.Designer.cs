@@ -45,6 +45,8 @@ namespace LostAndFound
             this.pnlFooterLine = new System.Windows.Forms.Panel();
             this.lblUserName = new System.Windows.Forms.Label();
             this.pnlMain = new System.Windows.Forms.Panel();
+            this.pnlItems = new System.Windows.Forms.Panel();
+            this.cmbItemFilter = new System.Windows.Forms.ComboBox();
             this.pnlDashboardHeader = new System.Windows.Forms.Panel();
             this.pnlHeaderLine = new System.Windows.Forms.Panel();
             this.lblDashboardSubtitle = new System.Windows.Forms.Label();
@@ -61,10 +63,11 @@ namespace LostAndFound
             this.pnlTotalItems = new System.Windows.Forms.Panel();
             this.lblTotalItemsTitle = new System.Windows.Forms.Label();
             this.lblTotalItemsCount = new System.Windows.Forms.Label();
-            this.pnlItems = new System.Windows.Forms.Panel();
+            this.cmbStatusFilter = new System.Windows.Forms.ComboBox();
             this.pnlSidebar.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlMain.SuspendLayout();
+            this.pnlItems.SuspendLayout();
             this.pnlDashboardHeader.SuspendLayout();
             this.pnlClaimed.SuspendLayout();
             this.pnlMatched.SuspendLayout();
@@ -292,6 +295,34 @@ namespace LostAndFound
             this.pnlMain.TabIndex = 1;
             this.pnlMain.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlMain_Paint);
             // 
+            // pnlItems
+            // 
+            this.pnlItems.BackColor = System.Drawing.Color.White;
+            this.pnlItems.Controls.Add(this.cmbItemFilter);
+            this.pnlItems.Controls.Add(this.cmbStatusFilter);
+            this.pnlItems.Location = new System.Drawing.Point(15, 215);
+            this.pnlItems.Name = "pnlItems";
+            this.pnlItems.Size = new System.Drawing.Size(894, 380);
+            this.pnlItems.TabIndex = 8;
+            // 
+            // cmbItemFilter
+            // 
+            this.cmbItemFilter.BackColor = System.Drawing.Color.White;
+            this.cmbItemFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbItemFilter.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cmbItemFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(70)))), ((int)(((byte)(70)))));
+            this.cmbItemFilter.FormattingEnabled = true;
+            this.cmbItemFilter.Items.AddRange(new object[] {
+            "All items",
+            "Lost items",
+            "Found items",
+            "My items"});
+            this.cmbItemFilter.Location = new System.Drawing.Point(16, 48);
+            this.cmbItemFilter.Name = "cmbItemFilter";
+            this.cmbItemFilter.Size = new System.Drawing.Size(426, 23);
+            this.cmbItemFilter.TabIndex = 0;
+            this.cmbItemFilter.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            // 
             // pnlDashboardHeader
             // 
             this.pnlDashboardHeader.BackColor = System.Drawing.Color.White;
@@ -477,13 +508,17 @@ namespace LostAndFound
             this.lblTotalItemsCount.Text = "0";
             this.lblTotalItemsCount.Click += new System.EventHandler(this.lblTotalItemsCount_Click);
             // 
-            // pnlItems
+            // cmbStatusFilter
             // 
-            this.pnlItems.BackColor = System.Drawing.Color.White;
-            this.pnlItems.Location = new System.Drawing.Point(15, 215);
-            this.pnlItems.Name = "pnlItems";
-            this.pnlItems.Size = new System.Drawing.Size(894, 380);
-            this.pnlItems.TabIndex = 8;
+            this.cmbStatusFilter.BackColor = System.Drawing.Color.White;
+            this.cmbStatusFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbStatusFilter.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.cmbStatusFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(70)))), ((int)(((byte)(70)))));
+            this.cmbStatusFilter.FormattingEnabled = true;
+            this.cmbStatusFilter.Location = new System.Drawing.Point(452, 48);
+            this.cmbStatusFilter.Name = "cmbStatusFilter";
+            this.cmbStatusFilter.Size = new System.Drawing.Size(426, 27);
+            this.cmbStatusFilter.TabIndex = 7;
             // 
             // Form1
             // 
@@ -504,6 +539,7 @@ namespace LostAndFound
             this.pnlSidebar.PerformLayout();
             this.pnlFooter.ResumeLayout(false);
             this.pnlMain.ResumeLayout(false);
+            this.pnlItems.ResumeLayout(false);
             this.pnlDashboardHeader.ResumeLayout(false);
             this.pnlDashboardHeader.PerformLayout();
             this.pnlClaimed.ResumeLayout(false);
@@ -552,5 +588,7 @@ namespace LostAndFound
         private System.Windows.Forms.Panel pnlDashboardHeader;
         private System.Windows.Forms.Panel pnlHeaderLine;
         private System.Windows.Forms.Panel pnlItems;
+        private System.Windows.Forms.ComboBox cmbItemFilter;
+        private System.Windows.Forms.ComboBox cmbStatusFilter;
     }
 }
