@@ -33,8 +33,15 @@ namespace LostAndFound
                 this.Handle, 35, ref color, sizeof(int));
         }
 
+        // True when the user pressed Log out (Program.cs then shows the login screen again).
+        public bool LoggedOut { get; private set; }
+
+        public Form1() : this(null, null)
+        {
+        }
+
         // Initializes the form and applies the visual styles.
-        public Form1()
+        public Form1(string fullName, string role)
         {
             InitializeComponent();
             StyleRoundedPanel(pnlItems);
@@ -60,15 +67,24 @@ namespace LostAndFound
             // Rounds the logout button.
             RoundButton(btnLogout, 8);
 
-            // Sets Dashboard as the default active button.
-            SetActiveButton(btnDashboard);
+            // Shows the name and role of whoever logged in.
+            if (!string.IsNullOrWhiteSpace(fullName)) lblUserName.Text = fullName;
+            if (!string.IsNullOrWhiteSpace(role)) lblUserRole.Text = role;
 
-            // Connects navigation button click events.
-            btnDashboard.Click += btnDashboard_Click;
-            btnReportLost.Click += btnReportLost_Click;
-            btnPostFound.Click += btnPostFound_Click;
-            btnSearchMatch.Click += btnSearchMatch_Click;
+            // Builds Report Lost, Post Found, Search and Match, and Claim and Return pages.
+            BuildPages();
+
+            // Sets Dashboard as the default active button and page.
+            ShowPage(AppPage.Dashboard);
+
+            // Dashboard, Report Lost, Post Found, and Search and Match are already wired in
+            // Form1.Designer.cs. Claim and Return is wired to an empty handler there, so connect it here.
             btnClaimReturn.Click += btnClaimReturn_Click;
+
+            // Same hand cursor on every sidebar button.
+            btnLogout.Cursor = Cursors.Hand;
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(125, 29, 29);
+            btnLogout.FlatAppearance.MouseDownBackColor = Color.FromArgb(105, 22, 22);
         }
 
         // Styles the Total Items card.
@@ -255,41 +271,45 @@ namespace LostAndFound
             {
                 button.BackColor = Color.FromArgb(125, 29, 29);
                 button.ForeColor = Color.White;
+                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(150, 38, 38);
+                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(105, 22, 22);
             }
 
             // Gives the selected button a white background and dark red text.
             activeButton.BackColor = Color.White;
             activeButton.ForeColor = Color.FromArgb(125, 29, 29);
+            activeButton.FlatAppearance.MouseOverBackColor = Color.White;
+            activeButton.FlatAppearance.MouseDownBackColor = Color.White;
         }
 
         // Dashboard navigation.
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnDashboard);
+            ShowPage(AppPage.Dashboard);
         }
 
         // Report Lost navigation.
         private void btnReportLost_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnReportLost);
+            ShowPage(AppPage.ReportLost);
         }
 
         // Post Found navigation.
         private void btnPostFound_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnPostFound);
+            ShowPage(AppPage.PostFound);
         }
 
         // Search and Match navigation.
         private void btnSearchMatch_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnSearchMatch);
+            ShowPage(AppPage.SearchMatch);
         }
 
         // Claim and Return navigation.
         private void btnClaimReturn_Click(object sender, EventArgs e)
         {
-            SetActiveButton(btnClaimReturn);
+            ShowPage(AppPage.ClaimReturn);
         }
 
         // Applies flat styling and rounded corners to buttons.
@@ -352,6 +372,7 @@ namespace LostAndFound
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
+            ConfirmLogout();
         }
 
         private void lblTotalItemsTitle_Click(object sender, EventArgs e)
