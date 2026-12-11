@@ -307,6 +307,9 @@ namespace LostAndFound
             passwordBorder.BringToFront();
             lblPassword.BringToFront();
 
+            // LOGIN BUTTON CLOSES THIS FORM WITH OK, THEN Program.cs OPENS Form1
+            btnLogin.DialogResult = DialogResult.OK;
+
             // ROUNDED LOGIN BUTTON
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.FlatAppearance.BorderSize = 0;
